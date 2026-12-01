@@ -2,6 +2,10 @@ import { createHmac } from "crypto";
 import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyTransaction } from "@/lib/paystack";
+import type { PrismaClient } from "@/generated/prisma";
+import type { DefaultArgs } from "@/generated/prisma/runtime/library";
+
+type TxClient = Omit<PrismaClient<never, undefined, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$use" | "$extends">;
 
 // 90 days — one school term
 const SUBSCRIPTION_DURATION_MS = 90 * 24 * 60 * 60 * 1000;
@@ -54,7 +58,7 @@ async function handleFeePayment(reference: string) {
 
   const amountNaira = txn.amount / 100;
 
-  await prisma.$transaction(async (tx: typeof prisma) => {
+  await prisma.$transaction(async (tx: TxClient) => {
     const updated = await tx.payment.updateMany({
       where: { paystackRef: reference, status: "pending" },
       data: { status: "success" },
@@ -84,7 +88,7 @@ async function handleSubscriptionPayment(data: PaystackEvent["data"]) {
     authorization?.reusable ? authorization.authorization_code : undefined;
   const customerEmail = customer?.email;
 
-  await prisma.$transaction(async (tx: typeof prisma) => {
+  await prisma.$transaction(async (tx: TxClient) => {
     const updated = await tx.schoolPayment.updateMany({
       where: { paystackRef: reference, status: "pending" },
       data: { status: "success" },
