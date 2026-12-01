@@ -51,6 +51,7 @@ const PLANS = [
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
+      <div className="fixed bottom-6 right-6 z-50 h-5 w-5 rounded-full bg-red-500 shadow-lg ring-4 ring-red-500/30 animate-pulse" />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <span className="text-xl font-bold text-indigo-600">SchoolHub</span>
