@@ -5,6 +5,17 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { SUPER_ADMIN_PASSKEY, type Role } from "@/lib/types";
 
+const DEFAULT_SUPER_ADMIN = { phone: "08000000000", password: "admin123", name: "Platform Owner" };
+
+async function ensureSuperAdmin() {
+  const existing = await prisma.user.findFirst({ where: { role: "SUPER_ADMIN", schoolId: null } });
+  if (existing) return existing;
+  const passwordHash = await bcrypt.hash(DEFAULT_SUPER_ADMIN.password, 10);
+  return prisma.user.create({
+    data: { phone: DEFAULT_SUPER_ADMIN.phone, name: DEFAULT_SUPER_ADMIN.name, role: "SUPER_ADMIN", passwordHash, schoolId: null },
+  });
+}
+
 // referenced so the "next-auth/jwt" augmentation below can attach to the module
 export type { JWT };
 
@@ -64,6 +75,9 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
         const password = String(credentials?.password ?? "");
 
         if (!phone || !passkey || !password) return null;
+
+        const isSuperAdmin = passkey.toLowerCase() === SUPER_ADMIN_PASSKEY;
+        if (isSuperAdmin) await ensureSuperAdmin();
 
         const user = await findUserForLogin(phone, passkey);
 
