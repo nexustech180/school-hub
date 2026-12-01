@@ -6,6 +6,7 @@ import { Card, CardHeader, CardBody } from "@/components/ui/Card";
 import { Badge, gradeTone } from "@/components/ui/Badge";
 import { TermPicker } from "@/components/TermPicker";
 import { findGradeForPercent } from "@/lib/grading";
+import { ExportPDFButton } from "@/components/ExportPDFButton";
 
 export default async function ReportCardPage({
   params,
@@ -19,31 +20,34 @@ export default async function ReportCardPage({
   const { studentId } = await params;
   const { termId: termIdParam } = await searchParams;
 
-  const student = await prisma.student.findFirst({
-    where: { id: studentId, schoolId, parentId: user.id },
-    include: { class: true },
-  });
-  if (!student) notFound();
+  const [student, school, terms] = await Promise.all([
+    prisma.student.findFirst({
+      where: { id: studentId, schoolId, parentId: user.id },
+      include: { class: true },
+    }),
+    prisma.school.findUnique({ where: { id: schoolId }, select: { name: true } }),
+    prisma.term.findMany({ where: { schoolId }, orderBy: { startDate: "desc" } }),
+  ]);
+  if (!student || !school) notFound();
 
-  const header = (
-    <div className="flex items-center justify-between">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Report card</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          {student.fullName} — {student.class.name}
-        </p>
-      </div>
-      <Link href="/parent" className="text-sm font-medium text-indigo-600 hover:underline">
-        ← My children
-      </Link>
-    </div>
+  const backLink = (
+    <Link href="/parent" className="text-sm font-medium text-indigo-600 hover:underline">
+      ← My children
+    </Link>
   );
 
-  const terms = await prisma.term.findMany({ where: { schoolId }, orderBy: { startDate: "desc" } });
   if (terms.length === 0) {
     return (
       <div className="flex flex-col gap-6">
-        {header}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">Report card</h1>
+            <p className="mt-1 text-sm text-slate-500">
+              {student.fullName} — {student.class.name}
+            </p>
+          </div>
+          {backLink}
+        </div>
         <Card>
           <CardBody>
             <p className="text-sm text-slate-500">No terms have been set up yet.</p>
@@ -65,12 +69,44 @@ export default async function ReportCardPage({
     }),
   ]);
 
-  const overallAverage = scores.length > 0 ? scores.reduce((sum, s) => sum + s.totalPercent, 0) / scores.length : null;
+  const overallAverage =
+    scores.length > 0 ? scores.reduce((sum, s) => sum + s.totalPercent, 0) / scores.length : null;
   const overallGrade = overallAverage !== null ? findGradeForPercent(boundaries, overallAverage) : null;
+
+  const pdfScores = scores.map((s) => ({
+    subject: s.subject.name,
+    classScore: s.scaledClassScore.toFixed(1),
+    examScore: s.scaledExamScore.toFixed(1),
+    totalPercent: `${s.totalPercent.toFixed(1)}%`,
+    grade: s.grade,
+    remark: s.remark,
+  }));
 
   return (
     <div className="flex flex-col gap-6">
-      {header}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Report card</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {student.fullName} — {student.class.name}
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          {scores.length > 0 && (
+            <ExportPDFButton
+              schoolName={school.name}
+              studentName={student.fullName}
+              className={student.class.name}
+              termName={selectedTerm.name}
+              scores={pdfScores}
+              overallPercent={overallAverage !== null ? `${overallAverage.toFixed(1)}%` : null}
+              overallGrade={overallGrade?.grade ?? null}
+              overallRemark={overallGrade?.remark ?? null}
+            />
+          )}
+          {backLink}
+        </div>
+      </div>
 
       {terms.length > 1 && (
         <Card>
