@@ -14,7 +14,7 @@ export default async function SuperAdminLayout({ children }: { children: React.R
           { href: "/super-admin/schools", label: "Schools" },
         ]}
       />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
     </div>
   );
 }

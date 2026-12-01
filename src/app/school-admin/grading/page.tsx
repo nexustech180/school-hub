@@ -44,15 +44,15 @@ export default async function SchoolAdminGradingPage() {
           {boundaries.length === 0 ? (
             <p className="px-5 py-4 text-sm text-slate-500">No grade boundaries yet.</p>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="border-b border-slate-100 text-slate-500">
                 <tr>
-                  <th className="px-5 py-3 font-medium">Min %</th>
-                  <th className="px-5 py-3 font-medium">Max %</th>
-                  <th className="px-5 py-3 font-medium">Grade</th>
-                  <th className="px-5 py-3 font-medium">Remark</th>
-                  <th className="px-5 py-3 font-medium"></th>
-                  <th className="px-5 py-3 font-medium">Delete</th>
+                  <th className="px-5 py-2 font-medium">Min %</th>
+                  <th className="px-5 py-2 font-medium">Max %</th>
+                  <th className="px-5 py-2 font-medium">Grade</th>
+                  <th className="px-5 py-2 font-medium">Remark</th>
+                  <th className="px-5 py-2 font-medium"></th>
+                  <th className="px-5 py-2 font-medium">Delete</th>
                 </tr>
               </thead>
               <tbody>
@@ -87,7 +87,7 @@ export default async function SchoolAdminGradingPage() {
                         <input
                           name="remark"
                           defaultValue={boundary.remark}
-                          className="flex-1 rounded-md border border-slate-300 px-2 py-1 text-xs"
+                          className="flex-1 min-w-[140px] rounded-md border border-slate-300 px-2 py-1 text-xs"
                         />
                         <button type="submit" className="text-xs font-medium text-indigo-600 hover:underline">
                           Save

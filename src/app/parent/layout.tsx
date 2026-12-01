@@ -14,7 +14,7 @@ export default async function ParentLayout({ children }: { children: React.React
         schoolName={school.name}
         navLinks={[{ href: "/parent", label: "My Children" }]}
       />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
     </div>
   );
 }

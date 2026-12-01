@@ -33,12 +33,12 @@ export default async function SchoolAdminSubjectsPage() {
           {subjects.length === 0 ? (
             <p className="px-5 py-4 text-sm text-slate-500">No subjects yet.</p>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[480px] text-left text-sm">
               <thead className="border-b border-slate-100 text-slate-500">
                 <tr>
-                  <th className="px-5 py-3 font-medium">Subject</th>
-                  <th className="px-5 py-3 font-medium">Teacher assignments</th>
-                  <th className="px-5 py-3 font-medium">Delete</th>
+                  <th className="px-5 py-2 font-medium">Subject</th>
+                  <th className="px-5 py-2 font-medium">Teacher assignments</th>
+                  <th className="px-5 py-2 font-medium">Delete</th>
                 </tr>
               </thead>
               <tbody>

@@ -35,14 +35,14 @@ export default async function SchoolAdminTermsPage() {
           {terms.length === 0 ? (
             <p className="px-5 py-4 text-sm text-slate-500">No terms yet.</p>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="border-b border-slate-100 text-slate-500">
                 <tr>
-                  <th className="px-5 py-3 font-medium">Term</th>
-                  <th className="px-5 py-3 font-medium">Dates</th>
-                  <th className="px-5 py-3 font-medium">Total days</th>
-                  <th className="px-5 py-3 font-medium">Status</th>
-                  <th className="px-5 py-3 font-medium">Delete</th>
+                  <th className="px-5 py-2 font-medium">Term</th>
+                  <th className="px-5 py-2 font-medium">Dates</th>
+                  <th className="px-5 py-2 font-medium">Total days</th>
+                  <th className="px-5 py-2 font-medium">Status</th>
+                  <th className="px-5 py-2 font-medium">Delete</th>
                 </tr>
               </thead>
               <tbody>

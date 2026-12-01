@@ -122,15 +122,15 @@ export default async function ReportCardPage({
           {scores.length === 0 ? (
             <p className="px-5 py-4 text-sm text-slate-500">No scores recorded for this term yet.</p>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="border-b border-slate-100 text-slate-500">
                 <tr>
-                  <th className="px-5 py-3 font-medium">Subject</th>
-                  <th className="px-5 py-3 font-medium">Class score</th>
-                  <th className="px-5 py-3 font-medium">Exam score</th>
-                  <th className="px-5 py-3 font-medium">Total %</th>
-                  <th className="px-5 py-3 font-medium">Grade</th>
-                  <th className="px-5 py-3 font-medium">Remark</th>
+                  <th className="px-5 py-2 font-medium">Subject</th>
+                  <th className="px-5 py-2 font-medium">Class score</th>
+                  <th className="px-5 py-2 font-medium">Exam score</th>
+                  <th className="px-5 py-2 font-medium">Total %</th>
+                  <th className="px-5 py-2 font-medium">Grade</th>
+                  <th className="px-5 py-2 font-medium">Remark</th>
                 </tr>
               </thead>
               <tbody>

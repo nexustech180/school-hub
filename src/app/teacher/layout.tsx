@@ -23,7 +23,7 @@ export default async function TeacherLayout({ children }: { children: React.Reac
   return (
     <div className="flex min-h-screen flex-1 flex-col bg-slate-50">
       <DashboardHeader roleLabel="Teacher" userName={user.name} schoolName={school.name} navLinks={navLinks} />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
     </div>
   );
 }
