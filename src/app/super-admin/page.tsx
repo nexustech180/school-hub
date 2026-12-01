@@ -60,15 +60,15 @@ export default async function SuperAdminOverviewPage() {
           {recentSchools.length === 0 ? (
             <p className="px-5 py-4 text-sm text-slate-500">No schools yet.</p>
           ) : (
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-100 text-slate-500">
                 <tr>
-                  <th className="px-5 py-2 font-medium">School</th>
-                  <th className="px-5 py-2 font-medium">Passkey</th>
-                  <th className="px-5 py-2 font-medium">Plan</th>
-                  <th className="px-5 py-2 font-medium">Status</th>
-                  <th className="px-5 py-2 font-medium">Users</th>
-                  <th className="px-5 py-2 font-medium">Students</th>
+                  <th className="px-5 py-3 font-medium">School</th>
+                  <th className="px-5 py-3 font-medium">Passkey</th>
+                  <th className="px-5 py-3 font-medium">Plan</th>
+                  <th className="px-5 py-3 font-medium">Status</th>
+                  <th className="px-5 py-3 font-medium">Users</th>
+                  <th className="px-5 py-3 font-medium">Students</th>
                 </tr>
               </thead>
               <tbody>

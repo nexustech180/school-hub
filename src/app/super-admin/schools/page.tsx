@@ -32,15 +32,15 @@ export default async function SuperAdminSchoolsPage() {
       <Card>
         <CardHeader title={`${schools.length} school${schools.length === 1 ? "" : "s"}`} />
         <CardBody className="overflow-x-auto p-0">
-          <table className="w-full min-w-[800px] text-left text-sm">
+          <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-100 text-slate-500">
               <tr>
-                <th className="px-5 py-2 font-medium">School</th>
-                <th className="px-5 py-2 font-medium">Passkey</th>
-                <th className="px-5 py-2 font-medium">Users</th>
-                <th className="px-5 py-2 font-medium">Students</th>
-                <th className="px-5 py-2 font-medium">Status &amp; plan</th>
-                <th className="px-5 py-2 font-medium">Delete</th>
+                <th className="px-5 py-3 font-medium">School</th>
+                <th className="px-5 py-3 font-medium">Passkey</th>
+                <th className="px-5 py-3 font-medium">Users</th>
+                <th className="px-5 py-3 font-medium">Students</th>
+                <th className="px-5 py-3 font-medium">Status &amp; plan</th>
+                <th className="px-5 py-3 font-medium">Delete</th>
               </tr>
             </thead>
             <tbody>

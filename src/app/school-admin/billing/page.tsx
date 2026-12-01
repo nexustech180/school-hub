@@ -132,10 +132,10 @@ export default async function BillingPage({
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-100 text-slate-500">
                 <tr>
-                  <th className="px-5 py-2 font-medium">Date</th>
-                  <th className="px-5 py-2 font-medium">Plan</th>
-                  <th className="px-5 py-2 font-medium">Amount</th>
-                  <th className="px-5 py-2 font-medium">Reference</th>
+                  <th className="px-5 py-3 font-medium">Date</th>
+                  <th className="px-5 py-3 font-medium">Plan</th>
+                  <th className="px-5 py-3 font-medium">Amount</th>
+                  <th className="px-5 py-3 font-medium">Reference</th>
                 </tr>
               </thead>
               <tbody>

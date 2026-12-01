@@ -40,14 +40,14 @@ export default async function SchoolAdminStaffPage() {
       <Card>
         <CardHeader title={`${staff.length} staff member${staff.length === 1 ? "" : "s"}`} />
         <CardBody className="overflow-x-auto p-0">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-100 text-slate-500">
               <tr>
-                <th className="px-5 py-2 font-medium">Name</th>
-                <th className="px-5 py-2 font-medium">Phone</th>
-                <th className="px-5 py-2 font-medium">Role</th>
-                <th className="px-5 py-2 font-medium">Form teacher of</th>
-                <th className="px-5 py-2 font-medium">Remove</th>
+                <th className="px-5 py-3 font-medium">Name</th>
+                <th className="px-5 py-3 font-medium">Phone</th>
+                <th className="px-5 py-3 font-medium">Role</th>
+                <th className="px-5 py-3 font-medium">Form teacher of</th>
+                <th className="px-5 py-3 font-medium">Remove</th>
               </tr>
             </thead>
             <tbody>
@@ -96,13 +96,13 @@ export default async function SchoolAdminStaffPage() {
           {assignments.length === 0 ? (
             <p className="px-5 py-4 text-sm text-slate-500">No assignments yet.</p>
           ) : (
-            <table className="w-full min-w-[560px] text-left text-sm">
+            <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-100 text-slate-500">
                 <tr>
-                  <th className="px-5 py-2 font-medium">Class</th>
-                  <th className="px-5 py-2 font-medium">Subject</th>
-                  <th className="px-5 py-2 font-medium">Teacher</th>
-                  <th className="px-5 py-2 font-medium">Delete</th>
+                  <th className="px-5 py-3 font-medium">Class</th>
+                  <th className="px-5 py-3 font-medium">Subject</th>
+                  <th className="px-5 py-3 font-medium">Teacher</th>
+                  <th className="px-5 py-3 font-medium">Delete</th>
                 </tr>
               </thead>
               <tbody>
